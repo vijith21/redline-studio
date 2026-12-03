@@ -1,0 +1,21 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { scroll-behavior: smooth; }
+body { @apply bg-ink text-snow font-body antialiased; }
+::selection { background: #E61E32; color: #fff; }
+:focus-visible { outline: 2px solid #E61E32; outline-offset: 3px; }
+
+/* scroll reveal (toggled by components/Reveal.js) */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1); }
+.reveal.is-visible { opacity: 1; transform: none; }
+
+.brushed { background-image: repeating-linear-gradient(90deg, rgba(255,255,255,.05) 0 1px, transparent 1px 4px); }
+.link-line { background: linear-gradient(#E61E32,#E61E32) left bottom / 0 2px no-repeat; transition: background-size .35s ease; }
+.link-line:hover, .link-line[aria-current="page"] { background-size: 100% 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .reveal { opacity: 1; transform: none; }
+}
